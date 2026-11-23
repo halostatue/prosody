@@ -22,8 +22,7 @@ defmodule Prosody.MixProject do
       elixirc_paths: elixirc_paths(Mix.env()),
       dialyzer: [
         plt_add_apps: [:mix],
-        plt_local_path: "priv/plts/project.plt",
-        plt_core_path: "priv/plts/core.plt"
+        plt_local_path: "priv/plts"
       ],
       hex: [
         ignore_advisories: hex_ignore_advisories()
@@ -108,8 +107,6 @@ defmodule Prosody.MixProject do
   end
 
   defp hex_ignore_advisories do
-    [
-      "EEF-CVE-2026-120287"
-    ]
+    []
   end
 end

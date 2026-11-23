@@ -63,7 +63,7 @@ trailers.
 Autonomous coding agents and [reverse centaurs][centaur] are not permitted.
 The human is the director and owner of the work, not a submit button.
 
-## Human-driven AI Contributions are Welcome
+## Human-Driven AI Contributions Are Welcome
 
 The maintainer of this project uses AI-assisted tooling frequently. This is
 not an endorsement of these tools: there is no ethical frontier model

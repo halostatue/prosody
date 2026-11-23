@@ -10,11 +10,13 @@ defmodule Prosody.TextTest do
     end
 
     test "creates single text block for any content" do
-      assert {:ok, [%{type: :text, content: "Hello world!", language: nil}]} = TextParser.parse("Hello world!")
+      assert {:ok, [%{type: :text, content: "Hello world!", language: nil}]} =
+               TextParser.parse("Hello world!")
     end
 
     test "handles multiline text" do
-      assert {:ok, [%{content: "Line 1\nLine 2\nLine 3"}]} = TextParser.parse("Line 1\nLine 2\nLine 3")
+      assert {:ok, [%{content: "Line 1\nLine 2\nLine 3"}]} =
+               TextParser.parse("Line 1\nLine 2\nLine 3")
     end
 
     test "handles empty content" do

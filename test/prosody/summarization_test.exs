@@ -24,24 +24,30 @@ defmodule Prosody.SummarizationTest do
     test "calculates reading time correctly with different words per minute" do
       analysis = [text(400)]
 
-      assert {:ok, %{reading_time: 2}} = Prosody.summarize(analysis, words_per_minute: 200, min_reading_time: 1)
+      assert {:ok, %{reading_time: 2}} =
+               Prosody.summarize(analysis, words_per_minute: 200, min_reading_time: 1)
 
-      assert {:ok, %{reading_time: 4}} = Prosody.summarize(analysis, words_per_minute: 100, min_reading_time: 1)
+      assert {:ok, %{reading_time: 4}} =
+               Prosody.summarize(analysis, words_per_minute: 100, min_reading_time: 1)
 
-      assert {:ok, %{reading_time: 1}} = Prosody.summarize(analysis, words_per_minute: 500, min_reading_time: 1)
+      assert {:ok, %{reading_time: 1}} =
+               Prosody.summarize(analysis, words_per_minute: 500, min_reading_time: 1)
     end
 
     test "respects minimum reading time threshold" do
       analysis = [text(100)]
 
       # Below minimum - should return the minimum
-      assert {:ok, %{reading_time: 2}} = Prosody.summarize(analysis, words_per_minute: 200, min_reading_time: 2)
+      assert {:ok, %{reading_time: 2}} =
+               Prosody.summarize(analysis, words_per_minute: 200, min_reading_time: 2)
 
       # At minimum - should return the time
-      assert {:ok, %{reading_time: 1}} = Prosody.summarize(analysis, words_per_minute: 100, min_reading_time: 1)
+      assert {:ok, %{reading_time: 1}} =
+               Prosody.summarize(analysis, words_per_minute: 100, min_reading_time: 1)
 
       # Above minimum - should return the time
-      assert {:ok, %{reading_time: 2}} = Prosody.summarize(analysis, words_per_minute: 50, min_reading_time: 1)
+      assert {:ok, %{reading_time: 2}} =
+               Prosody.summarize(analysis, words_per_minute: 50, min_reading_time: 1)
     end
 
     test "handles code complexity in reading time calculations" do

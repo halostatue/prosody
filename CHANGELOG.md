@@ -32,7 +32,7 @@ This change was built with the assistance of [Kiro][kiro].
 - Upgraded to Tableau 0.30 and MDEx 0.11.1 or higher so that native MDEx
   plugin support is used.
 
-- Added [usage rules](./usage-rules.md) for use with [`usage_rules`][urules].
+- Added [usage rules](usage-rules.md) for use with [`usage_rules`][urules].
 
   The usage rules were built with the assistance of [Kiro][kiro].
 

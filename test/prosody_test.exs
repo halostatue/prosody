@@ -110,10 +110,12 @@ defmodule ProsodyTest do
       content = "---\ntitle: Test\n---\n\nHello world"
 
       # With frontmatter stripping (default)
-      assert {:ok, summary1} = Prosody.analyze(content, parser: {:markdown, strip_frontmatter: true})
+      assert {:ok, summary1} =
+               Prosody.analyze(content, parser: {:markdown, strip_frontmatter: true})
 
       # Without frontmatter stripping
-      assert {:ok, summary2} = Prosody.analyze(content, parser: {:markdown, strip_frontmatter: false})
+      assert {:ok, summary2} =
+               Prosody.analyze(content, parser: {:markdown, strip_frontmatter: false})
 
       # Should have different word counts due to frontmatter handling
       assert summary1.words != summary2.words

@@ -1,8 +1,8 @@
 # Prosody
 
-[![Hex Version](https://img.shields.io/hexpm/v/prosody?style=for-the-badge "Hex Version")](https://hex.pm/packages/mdex_custom_heading_id)
-[![Hex Docs](https://img.shields.io/badge/hex-docs-lightgreen.svg?style=for-the-badge "Hex Docs")](https://hexdocs.pm/prosody)
-[![Apache 2.0](https://img.shields.io/hexpm/l/prosody?style=for-the-badge&label=licence "Apache 2.0")](https://github.com/halostatue/mdex_custom_heading_id/blob/main/LICENCE.md)
+[![Hex Version](https://img.shields.io/hexpm/v/prosody?style=for-the-badge "Hex Version")](https://hex.pm/packages/prosody)
+[![Hex Docs](https://img.shields.io/badge/hex-docs-lightgreen.svg?style=for-the-badge "Hex Docs")][docs]
+[![Apache 2.0](https://img.shields.io/hexpm/l/prosody?style=for-the-badge&label=licence "Apache 2.0")](https://github.com/halostatue/prosody/blob/main/LICENCE.md)
 ![Coverage](https://img.shields.io/coverallsCoverage/github/halostatue/prosody?style=for-the-badge "Coverage")
 
 - code :: <https://github.com/halostatue/prosody>
@@ -39,8 +39,8 @@ Prosody documentation is found on [HexDocs][docs].
 
 Prosody follows [Semantic Versioning 2.0][semver].
 
-[docs]: https://hexdocs.pm/prosody
+[docs]: https://prosody.hexdocs.pm/
 [mdex]: https://hex.pm/packages/mdex
-[posts]: https://hexdocs.pm/tableau/Tableau.PostExtension.html
+[posts]: https://tableau.hexdocs.pm/Tableau.PostExtension.html
 [semver]: https://semver.org/
 [tableau]: https://hex.pm/packages/tableau

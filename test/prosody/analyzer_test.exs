@@ -16,10 +16,16 @@ defmodule Prosody.AnalyzerTest do
 
     test "expands :default to default analyzers" do
       assert Analyzer.analyze(@text, analyzers: :default, debug: true) ==
-               Analyzer.analyze(@text, analyzers: [Prosody.CodeAnalyzer, Prosody.TextAnalyzer], debug: true)
+               Analyzer.analyze(@text,
+                 analyzers: [Prosody.CodeAnalyzer, Prosody.TextAnalyzer],
+                 debug: true
+               )
 
       assert Analyzer.analyze(@code, analyzers: :default, debug: true) ==
-               Analyzer.analyze(@code, analyzers: [Prosody.CodeAnalyzer, Prosody.TextAnalyzer], debug: true)
+               Analyzer.analyze(@code,
+                 analyzers: [Prosody.CodeAnalyzer, Prosody.TextAnalyzer],
+                 debug: true
+               )
     end
 
     test "expands :default in analyzer list" do
