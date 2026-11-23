@@ -14,22 +14,31 @@ defmodule Prosody.MDExParserTest do
 
   describe "markdown link extraction" do
     test "preserves language opt" do
-      assert {:ok, [%{content: "Click here", language: "fr"}, %{content: " for more info", language: "fr"}]} =
+      assert {:ok,
+              [
+                %{content: "Click here", language: "fr"},
+                %{content: " for more info", language: "fr"}
+              ]} =
                MDExParser.parse("[Click here](https://example.com) for more info", language: "fr")
     end
 
     test "extracts link text from [text](url)" do
-      assert ["Click here", " for more info"] = parse_and_extract("[Click here](https://example.com) for more info")
+      assert ["Click here", " for more info"] =
+               parse_and_extract("[Click here](https://example.com) for more info")
     end
 
     test "extracts text from multiple links" do
       assert ["Visit ", "GitHub", " and ", "Google", " today"] =
-               parse_and_extract("Visit [GitHub](https://github.com) and [Google](https://google.com) today")
+               parse_and_extract(
+                 "Visit [GitHub](https://github.com) and [Google](https://google.com) today"
+               )
     end
 
     test "extracts text from links with complex content" do
       assert ["Bold link text", " and ", "italic link"] =
-               parse_and_extract("[**Bold link text**](https://example.com) and [_italic link_](https://test.org)")
+               parse_and_extract(
+                 "[**Bold link text**](https://example.com) and [_italic link_](https://test.org)"
+               )
     end
 
     test "handles links in headers" do
@@ -44,15 +53,19 @@ defmodule Prosody.MDExParserTest do
 
   describe "emphasis marker removal" do
     test "removes bold markers and extracts text" do
-      assert ["This is ", "bold text", " in a sentence"] = parse_and_extract("This is **bold text** in a sentence")
+      assert ["This is ", "bold text", " in a sentence"] =
+               parse_and_extract("This is **bold text** in a sentence")
 
-      assert ["This is ", "bold text", " in a sentence"] = parse_and_extract("This is __bold text__ in a sentence")
+      assert ["This is ", "bold text", " in a sentence"] =
+               parse_and_extract("This is __bold text__ in a sentence")
     end
 
     test "removes italic markers and extracts text" do
-      assert ["This is ", "italic text", " in a sentence"] = parse_and_extract("This is *italic text* in a sentence")
+      assert ["This is ", "italic text", " in a sentence"] =
+               parse_and_extract("This is *italic text* in a sentence")
 
-      assert ["This is ", "italic text", " in a sentence"] = parse_and_extract("This is _italic text_ in a sentence")
+      assert ["This is ", "italic text", " in a sentence"] =
+               parse_and_extract("This is _italic text_ in a sentence")
     end
 
     test "handles combined emphasis markers" do
@@ -61,7 +74,8 @@ defmodule Prosody.MDExParserTest do
     end
 
     test "handles nested emphasis" do
-      assert ["This is ", "really important", " text"] = parse_and_extract("This is ***really important*** text")
+      assert ["This is ", "really important", " text"] =
+               parse_and_extract("This is ***really important*** text")
     end
 
     test "handles emphasis in different contexts" do
@@ -73,7 +87,16 @@ defmodule Prosody.MDExParserTest do
       - List item with **bold** text
       """
 
-      assert ["Header with ", "bold", "Paragraph with ", "italic", " text.", "List item with ", "bold", " text"] =
+      assert [
+               "Header with ",
+               "bold",
+               "Paragraph with ",
+               "italic",
+               " text.",
+               "List item with ",
+               "bold",
+               " text"
+             ] =
                parse_and_extract(markdown)
     end
   end
@@ -152,7 +175,8 @@ defmodule Prosody.MDExParserTest do
     end
 
     test "handles headers with inline code" do
-      assert ["Using the ", "Array.map()", " Method"] = parse_and_extract("## Using the `Array.map()` Method")
+      assert ["Using the ", "Array.map()", " Method"] =
+               parse_and_extract("## Using the `Array.map()` Method")
     end
   end
 
@@ -171,11 +195,24 @@ defmodule Prosody.MDExParserTest do
       """
 
       assert {:ok, blocks} = MDExParser.parse(markdown, language: "fr")
-      assert [:text, :text, :text, :text, :code, :text, :text, :text] = Enum.map(blocks, & &1.type)
-      assert ["fr", "fr", "fr", "fr", "elixir", "fr", "fr", "fr"] = Enum.map(blocks, & &1.language)
+
+      assert [:text, :text, :text, :text, :code, :text, :text, :text] =
+               Enum.map(blocks, & &1.type)
+
+      assert ["fr", "fr", "fr", "fr", "elixir", "fr", "fr", "fr"] =
+               Enum.map(blocks, & &1.language)
+
       assert ["def hello, do: :world\n"] = extract_contents(blocks, :code)
 
-      assert ["Header", "First paragraph with ", "bold", " text.", "Second paragraph with ", "link", "."] =
+      assert [
+               "Header",
+               "First paragraph with ",
+               "bold",
+               " text.",
+               "Second paragraph with ",
+               "link",
+               "."
+             ] =
                extract_contents(blocks, :text)
     end
 
@@ -193,11 +230,22 @@ defmodule Prosody.MDExParserTest do
       """
 
       assert {:ok, blocks} = MDExParser.parse(markdown)
-      assert [:text, :text, :text, :text, :code, :text, :text, :text] = Enum.map(blocks, & &1.type)
+
+      assert [:text, :text, :text, :text, :code, :text, :text, :text] =
+               Enum.map(blocks, & &1.type)
+
       assert [nil, nil, nil, nil, "elixir", nil, nil, nil] = Enum.map(blocks, & &1.language)
       assert ["def hello, do: :world\n"] = extract_contents(blocks, :code)
 
-      assert ["Header", "First paragraph with ", "bold", " text.", "Second paragraph with ", "link", "."] =
+      assert [
+               "Header",
+               "First paragraph with ",
+               "bold",
+               " text.",
+               "Second paragraph with ",
+               "link",
+               "."
+             ] =
                extract_contents(blocks, :text)
     end
 
@@ -220,7 +268,9 @@ defmodule Prosody.MDExParserTest do
 
       assert {:ok, blocks} = MDExParser.parse(markdown)
       assert [:text, :code, :text, :code, :text] = Enum.map(blocks, & &1.type)
-      assert ["print(\"first\")\n", "console.log(\"second\");\n"] = extract_contents(blocks, :code)
+
+      assert ["print(\"first\")\n", "console.log(\"second\");\n"] =
+               extract_contents(blocks, :code)
 
       assert ["Text before first code.", "Text between code blocks.", "Text after last code."] =
                extract_contents(blocks, :text)
@@ -266,7 +316,8 @@ defmodule Prosody.MDExParserTest do
       ```
       """
 
-      assert {:ok, [%{type: :code, language: nil, content: "plain text code\nno language specified\n"}]} =
+      assert {:ok,
+              [%{type: :code, language: nil, content: "plain text code\nno language specified\n"}]} =
                MDExParser.parse(markdown)
     end
 
@@ -351,7 +402,15 @@ defmodule Prosody.MDExParserTest do
             - Level 4 with `code`
       """
 
-      assert ["Level 1", "Level 2 with ", "bold", "Level 3 with ", "link", "Level 4 with ", "code"] =
+      assert [
+               "Level 1",
+               "Level 2 with ",
+               "bold",
+               "Level 3 with ",
+               "link",
+               "Level 4 with ",
+               "code"
+             ] =
                parse_and_extract(markdown)
     end
 
@@ -386,7 +445,22 @@ defmodule Prosody.MDExParserTest do
 
       assert {:ok, blocks} = MDExParser.parse(markdown)
 
-      assert [:text, :text, :text, :text, :code, :code, :text, :code, :text, :text, :text, :text, :text, :text] =
+      assert [
+               :text,
+               :text,
+               :text,
+               :text,
+               :code,
+               :code,
+               :text,
+               :code,
+               :text,
+               :text,
+               :text,
+               :text,
+               :text,
+               :text
+             ] =
                Enum.map(blocks, & &1.type)
 
       assert [
@@ -403,7 +477,11 @@ defmodule Prosody.MDExParserTest do
                "."
              ] = extract_contents(blocks, :text)
 
-      assert [%{language: "elixir"} = elixir_block, %{language: "python"} = python_block, %{language: nil} = nil_block] =
+      assert [
+               %{language: "elixir"} = elixir_block,
+               %{language: "python"} = python_block,
+               %{language: nil} = nil_block
+             ] =
                Enum.filter(blocks, &(&1.type == :code))
 
       assert elixir_block.content =~ "def important_function"
@@ -447,7 +525,12 @@ defmodule Prosody.MDExParserTest do
       This is the real content.
       """
 
-      assert ["title: \"Test Post\"", "date: 2024-01-01", "Actual Content", "This is the real content."] =
+      assert [
+               "title: \"Test Post\"",
+               "date: 2024-01-01",
+               "Actual Content",
+               "This is the real content."
+             ] =
                parse_and_extract(markdown, strip_frontmatter: false)
     end
 
@@ -471,7 +554,11 @@ defmodule Prosody.MDExParserTest do
       This should still be processed.
       """
 
-      assert ["title: \"Unclosed frontmatter", "Content After Malformed Frontmatter", "This should still be processed."] =
+      assert [
+               "title: \"Unclosed frontmatter",
+               "Content After Malformed Frontmatter",
+               "This should still be processed."
+             ] =
                parse_and_extract(markdown)
     end
   end
@@ -509,7 +596,8 @@ defmodule Prosody.MDExParserTest do
       | Test | ~~strikethrough~~ |
       """
 
-      assert ["Name", "Value", "Test", "strikethrough"] = parse_and_extract(markdown, @gfm_options)
+      assert ["Name", "Value", "Test", "strikethrough"] =
+               parse_and_extract(markdown, @gfm_options)
     end
 
     test "supports direct option overrides" do
