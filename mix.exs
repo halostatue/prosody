@@ -22,7 +22,8 @@ defmodule Prosody.MixProject do
       elixirc_paths: elixirc_paths(Mix.env()),
       dialyzer: [
         plt_add_apps: [:mix],
-        plt_local_path: "priv/plts"
+        plt_local_path: "priv/plts/project",
+        plt_core_path: "priv/plts/core"
       ],
       hex: [
         ignore_advisories: hex_ignore_advisories()
@@ -53,7 +54,7 @@ defmodule Prosody.MixProject do
     [
       maintainers: "Austin Ziegler",
       licenses: ["Apache-2.0"],
-      files: ~w(lib .formatter.exs mix.exs *.md licences),
+      files: ~w(lib .formatter.exs mix.exs *.md licenses usage-rules.md),
       links: %{
         "Source" => @project_url,
         "Issues" => @project_url <> "/issues"
