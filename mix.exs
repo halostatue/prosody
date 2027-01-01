@@ -65,6 +65,7 @@ defmodule Prosody.MixProject do
   defp deps do
     [
       {:mdex, "~> 0.11 and >= 0.11.1", optional: true},
+      {:mdex_pure, "~> 0.1", optional: true},
       {:mdex_gfm, "~> 0.1", optional: true},
       {:tableau, "~> 0.30", optional: true},
       {:castore, "~> 1.0", only: [:test]},
